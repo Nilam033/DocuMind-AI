@@ -1,0 +1,21 @@
+# Backend
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Frontend
+streamlit
+httpx
+
+# Gemini AI
+google-genai
+
+# Vector Database
+chromadb
+
+# Document Processing
+pypdf
+python-docx
+
+# Environment Configuration
+python-dotenv
