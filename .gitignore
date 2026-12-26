@@ -1,5 +1,10 @@
+
 # Environment variables
 .env
+.env.*
+
+# Keep example environment file
+!.env.example
 
 # Virtual environment
 .venv/
@@ -7,17 +12,24 @@ venv/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
 # ChromaDB
 chroma_db/
+chroma_db_backup/
 
 # Uploaded documents
 data/uploads/
 
 # IDE
 .vscode/
+.idea/
 
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Temporary and log files
+*.log
+*.tmp

@@ -95,6 +95,8 @@ def search_chunks(query: str, top_k: int = 3) -> list:
 
     matched_chunks = []
 
+    print("\n=== HASIL RETRIEVAL ===")
+    
     for i in range(len(results["ids"][0])):
         matched_chunks.append({
             "text": results["documents"][0][i],
@@ -103,6 +105,12 @@ def search_chunks(query: str, top_k: int = 3) -> list:
             "chunk_id": results["metadatas"][0][i]["chunk_id"],
             "distance": results["distances"][0][i]
         })
+
+        print(
+            f"Source: {results['metadatas'][0][i]['source']} | "
+            f"Chunk: {results['metadatas'][0][i]['chunk_id']} | "
+            f"Distance: {results['distances'][0][i]}"
+        )
 
     return matched_chunks
 

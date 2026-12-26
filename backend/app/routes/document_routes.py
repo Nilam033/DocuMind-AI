@@ -5,6 +5,7 @@ import shutil
 from backend.app.services.document_processor import extract_document
 from backend.app.services.text_chunker import chunk_text
 from backend.app.services.vector_store import store_chunks
+from backend.app.services.vector_store import store_chunks, collection
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -48,3 +49,41 @@ async def upload_document(file: UploadFile = File(...)):
 
     finally:
         await file.close()
+
+@router.get("/")
+async def get_documents():
+    """
+    Mengambil daftar dokumen yang tersimpan di ChromaDB.
+    """
+
+    try:
+        results = collection.get(
+            include=["metadatas"]
+        )
+
+        documents = {}
+
+        for metadata in results["metadatas"]:
+            if not metadata:
+                continue
+
+            filename = metadata["source"]
+
+            if filename not in documents:
+                documents[filename] = {
+                    "filename": filename,
+                    "total_chunks": 0
+                }
+
+            documents[filename]["total_chunks"] += 1
+
+        return {
+            "total_documents": len(documents),
+            "documents": list(documents.values())
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        )

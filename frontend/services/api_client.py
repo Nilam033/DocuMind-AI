@@ -2,6 +2,7 @@ import requests
 
 BASE_URL = "http://127.0.0.1:8000"
 UPLOAD_ENDPOINT = f"{BASE_URL}/documents/upload"
+DOCUMENTS_ENDPOINT = f"{BASE_URL}/documents/"
 CHAT_ENDPOINT = f"{BASE_URL}/chat/ask"
 
 
@@ -69,3 +70,37 @@ def ask_question(question: str) -> dict:
         }
     except Exception as e:
         return {"success": False, "error": f"Terjadi kesalahan: {str(e)}"}
+
+def get_documents() -> dict:
+    """Mengambil daftar dokumen yang tersimpan di backend."""
+    try:
+        response = requests.get(DOCUMENTS_ENDPOINT, timeout=30)
+
+        if response.status_code == 200:
+            return {
+                "success": True,
+                "data": response.json()
+            }
+
+        return {
+            "success": False,
+            "error": _extract_error(response)
+        }
+
+    except requests.exceptions.ConnectionError:
+        return {
+            "success": False,
+            "error": "Tidak dapat terhubung ke backend."
+        }
+
+    except requests.exceptions.Timeout:
+        return {
+            "success": False,
+            "error": "Waktu tunggu mengambil daftar dokumen habis."
+        }
+
+    except Exception as e:
+        return {
+            "success": False,
+            "error": f"Terjadi kesalahan: {str(e)}"
+        }

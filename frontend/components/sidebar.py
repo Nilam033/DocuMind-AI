@@ -1,5 +1,7 @@
+
 import streamlit as st
 from components.document_upload import render_document_upload
+from services.api_client import get_documents
 
 
 def render_sidebar():
@@ -11,15 +13,32 @@ def render_sidebar():
         render_document_upload()
 
         st.divider()
-        st.subheader("Dokumen Sesi Ini")
-        uploaded_docs = st.session_state.get("uploaded_docs", [])
-        if uploaded_docs:
-            for doc in uploaded_docs:
-                st.markdown(f"- ✅ `{doc}`")
+        st.subheader("Dokumen Tersimpan")
+
+        result = get_documents()
+
+        if result["success"]:
+            documents = result["data"].get("documents", [])
+
+            if documents:
+                st.caption(
+                    f"Total {len(documents)} dokumen tersimpan"
+                )
+
+                for doc in documents:
+                    st.markdown(
+                        f"- ✅ `{doc['filename']}`"
+                    )
+                    st.caption(
+                        f"  {doc['total_chunks']} chunk"
+                    )
+            else:
+                st.caption("Belum ada dokumen yang diunggah.")
         else:
-            st.caption("Belum ada dokumen yang diunggah.")
+            st.error(result["error"])
 
         st.divider()
+
         if st.button("Hapus Riwayat Chat", use_container_width=True):
             st.session_state.messages = []
             st.rerun()
